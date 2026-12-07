@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: int_order_items_enriched
+    description: >
+      Combines order items with order and product information.
+      Provides one row per order item and calculates line-level totals.
+
+    columns:
+      - name: order_item_id
+        description: "Unique identifier for each order item."
+
+      - name: order_id
+        description: "Identifier of the parent order."
+
+      - name: customer_id
+        description: "Customer who placed the order."
+
+      - name: product_id
+        description: "Product included in the order item."
+
+      - name: quantity
+        description: "Number of units purchased."
+
+      - name: unit_price
+        description: "Price per unit at transaction time."
+
+      - name: line_total
+        description: "Quantity multiplied by unit price."

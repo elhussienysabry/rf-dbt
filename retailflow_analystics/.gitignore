@@ -1,0 +1,16 @@
+# dbt artifacts
+target/
+dbt_packages/
+logs/
+
+# Python
+__pycache__/
+.venv/
+venv/
+
+# Environment secrets
+.env
+profiles.yml
+
+# OS
+.DS_Store

@@ -1,0 +1,13 @@
+# this file to define the source tables in the raw schema
+
+version: 2
+
+sources:
+  - name: retailflow
+    schema: raw
+    tables:
+      - name: customers
+      - name: products
+      - name: orders
+      - name: order_items
+      - name: payments

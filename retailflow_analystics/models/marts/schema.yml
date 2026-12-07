@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: fct_orders
+    description: >
+      Order-level fact table containing one row per order.
+      Includes order status, item count, and gross order value.
+
+    columns:
+      - name: order_id
+        description: "Unique identifier for the order."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: customer_id
+        description: "Customer who placed the order."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_id
+
+      - name: gross_amount
+        description: >
+          Total value of all order items before refunds or
+          business-specific revenue adjustments.
+
+  - name: dim_customers
+    description: >
+      Customer dimension containing one row per customer.
+
+    columns:
+      - name: customer_id
+        description: "Unique customer identifier."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: email
+        description: "Customer email address."
+
+  - name: dim_products
+    description: >
+      Product dimension containing one row per product.
+
+    columns:
+      - name: product_id
+        description: "Unique product identifier."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: price
+        description: "Current listed product price."
