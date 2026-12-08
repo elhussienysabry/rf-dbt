@@ -1,4 +1,4 @@
--- in raw schema, save all data as is, without relational constraints, to be used as a source for transformations
+-- in raw schema, save all data as is, without relational constraints
 
 CREATE SCHEMA IF NOT EXISTS raw;
 
