@@ -14,6 +14,14 @@
 .env.*
 !.env.example
 profiles.yml
+# The Airflow profile contains env_var references only (no secrets) and must be
+# committed so the stack is reproducible.
+!airflow/dbt/profiles/profiles.yml
+
+# Airflow runtime artifacts and generated credentials
+airflow/logs/
+airflow/config/*.generated
+airflow/config/*.generated.*
 
 # OS and editor
 .DS_Store

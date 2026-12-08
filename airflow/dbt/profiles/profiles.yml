@@ -1,0 +1,20 @@
+# dbt profile used only by Airflow.
+#
+# Credentials are intentionally NOT stored here: every value is read from
+# environment variables injected by docker-compose.airflow.yml (sourced from
+# the untracked .env file).
+retailflow_analystics:
+  target: "{{ env_var('DBT_TARGET', 'airflow') }}"
+  outputs:
+    airflow:
+      type: postgres
+      host: "{{ env_var('DBT_HOST', 'postgres') }}"
+      port: "{{ env_var('DBT_PORT', '5432') | int }}"
+      user: "{{ env_var('DBT_USER') }}"
+      password: "{{ env_var('DBT_PASSWORD') }}"
+      dbname: "{{ env_var('DBT_DATABASE') }}"
+      schema: "{{ env_var('DBT_SCHEMA', 'analytics_airflow') }}"
+      threads: 4
+      connect_timeout: 10
+      keepalives_idle: 0
+      sslmode: prefer
